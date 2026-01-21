@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>相似・円周角 1問1答ゲーム</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .question {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #00d4ff;
+      color: #003;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .result {
+      text-align: center;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    .score {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>相似・円周角 1問1答</h1>
+    <div class="question" id="question"></div>
+    <input type="text" id="answer" placeholder="答えを入力（例：等しい、2倍、90°）" />
+    <button onclick="checkAnswer()">決定</button>
+    <div class="result" id="result"></div>
+    <div class="score" id="score"></div>
+  </div>
+
+  <script>
+    const problems = [
+      { q: "相似な図形で、対応する角の大きさはどうなる？", a: ["等しい", "同じ"] },
+      { q: "相似な図形で、対応する辺の比はどうなる？", a: ["等しい", "同じ"] },
+      { q: "相似比が2:1のとき、面積比は？（数字で）", a: "4:1" },
+      { q: "同じ円で、同じ弧に対する円周角は？", a: ["等しい", "同じ"] },
+      { q: "直径を見込む円周角は何度？", a: "90°" },
+      { q: "円周角は、中心角の何分の1？（数字）", a: "2" },
+      { q: "相似な図形で、周の長さの比は何に等しい？", a: "相似比" }
+    ];
+
+    let current = 0;
+    let correct = 0;
+
+    function showQuestion() {
+      document.getElementById('question').textContent = problems[current].q;
+      document.getElementById('answer').value = '';
+      document.getElementById('result').textContent = '';
+      document.getElementById('score').textContent = `正解数：${correct} / ${problems.length}`;
+    }
+
+    function checkAnswer() {
+      const user = document.getElementById('answer').value.trim();
+      const ans = problems[current].a;
+      if (user === ans || (Array.isArray(ans) && ans.includes(user))) {
+        document.getElementById('result').textContent = '⭕ 正解！';
+        correct++;
+      } else {
+        document.getElementById('result').textContent = `❌ 不正解（正解：${Array.isArray(ans) ? ans.join(' / ') : ans}）`;
+      }
+      current++;
+      if (current < problems.length) {
+        setTimeout(showQuestion, 900);
+      } else {
+        document.getElementById('question').textContent = '終了！';
+        document.getElementById('score').textContent = `最終結果：${correct} / ${problems.length}`;
+      }
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
